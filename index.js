@@ -1,36 +1,21 @@
-import http from 'node:http';
-import fs from 'fs';
+import express from 'express';
+import path from "path";
+import {fileURLToPath} from "url";
 
-const server = http.createServer();
+const app = express();
 
-server.on('request', (request, res) => {
-    let filePath;
-    let status = 200;
-    switch (request.url){
-        case '/':
-            filePath='./index.html'
-            break;
-        case '/about':
-            filePath='./about.html'
-            break;
-        case '/contact-me':
-            filePath='./contact-me.html'
-            break;
-        default:
-            filePath='./404.html'
-            status = 404;
-            break;
-    } 
-    fs.readFile(filePath, 'utf8', (err, data) => {
-        if (err){
-            console.error('There was an error reading file:', err);
-            return;
-        }
-        res.writeHead(status, {
-            'Content-Type': 'text/html',
-        })
-        .end(data);
-    });
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.get("/", (req, res) => res.sendFile("./index.html", {root: __dirname}))
+app.get("/about", (req, res) => res.sendFile("about.html", {root: __dirname}))
+app.get("/contact-me", (req, res) => res.sendFile("./contact-me.html", {root: __dirname}))
+app.use((req, res) => res.sendFile("./404.html", {root: __dirname}))
+
+const PORT = 8080;
+app.listen(PORT, (error) => {
+    if (error){
+        throw error;
+    }
+    console.log(`My first Express app - listening on port ${PORT}!`)
 })
-
-server.listen(8080);
