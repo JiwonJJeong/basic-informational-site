@@ -20,3 +20,7 @@ node --run start
 ```
 
 2) Go to [the server on port 8080](http://localhost:8080) on your browser.
+
+# Personal Takeaways
+* .env code should not have a space around "="
+* Express needs absolute file paths for sending files
